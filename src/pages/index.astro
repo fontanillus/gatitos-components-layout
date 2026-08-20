@@ -1,0 +1,40 @@
+---
+// El frontmatter se ejecuta en el servidor antes de generar el HTML.
+// Aquí importamos tanto los estilos globales como el componente reutilizable.
+import "../styles/global.css";
+import Post from "../components/Post.astro";
+import DefaultLayout from "../layouts/DefaultLayout.astro";
+
+// Esta interfaz describe la estructura que debe tener cada objeto de db.json.
+interface PostData {
+	id: number;
+	title: string;
+	description: string;
+	content: string;
+	created_at: string;
+	image: string;
+}
+
+// Astro permite usar await directamente en el frontmatter (top-level await).
+// La petición se realiza en el servidor, no en el navegador del usuario.
+const response = await fetch("http://localhost:3000/posts");
+
+// Conviene comprobar la respuesta antes de intentar convertirla a JSON.
+if (!response.ok) {
+	throw new Error(`No se pudieron cargar los posts: ${response.status}`);
+}
+
+const posts: PostData[] = await response.json();
+---
+
+<DefaultLayout>
+	<h1 class="mb-6 mt-3 text-center text-3xl font-bold">
+		Mis posts
+	</h1>
+
+	<div
+		class="mx-auto grid w-full max-w-7xl items-center justify-center justify-items-center gap-4 px-2 sm:grid-cols-2 lg:grid-cols-3"
+	>
+		{posts.map((post) => <Post post={post} />)}
+	</div>
+</DefaultLayout>

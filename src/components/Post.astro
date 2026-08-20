@@ -1,0 +1,48 @@
+---
+// El componente recibe un solo objeto y puede reutilizarse con datos diferentes.
+interface Post {
+    title: string;
+    description: string;
+    content: string;
+    created_at: string;
+    image: string;
+}
+
+interface Props {
+    post: Post;
+}
+
+// Astro.props contiene las propiedades enviadas desde el componente padre.
+// La destructuración permite acceder directamente a cada campo del post.
+const {
+    post: { title, description, content, created_at, image },
+} = Astro.props;
+
+// Mostramos un resumen y añadimos puntos suspensivos solo si se ha recortado.
+const excerpt = content.length > 100 ? `${content.slice(0, 100)}...` : content;
+
+// Intl evita construir fechas a mano y aplica el formato español.
+const formattedDate = new Intl.DateTimeFormat("es-ES").format(
+    new Date(`${created_at}T00:00:00`),
+);
+---
+
+<article
+    class="flex h-full w-full max-w-sm flex-col gap-2 rounded bg-gray-800 px-5 py-6 text-white"
+>
+    <!-- Las llaves permiten usar variables de JavaScript en el HTML de Astro. -->
+    <img
+        class="h-48 w-full rounded object-cover"
+        src={image}
+        alt={title}
+    />
+    <h2 class="text-2xl font-bold">{title}</h2>
+    <p>{description}</p>
+    <p class="text-zinc-300">
+        {excerpt}
+    </p>
+    <!-- time aporta significado semántico y datetime conserva la fecha ISO. -->
+    <time class="mt-auto text-zinc-300" datetime={created_at}>
+        {formattedDate}
+    </time>
+</article>

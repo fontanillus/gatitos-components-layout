@@ -1,0 +1,36 @@
+{
+  "posts": [
+    {
+      "id": 1,
+      "title":"Valeriana para gatos: sedantes y juguetes?",
+      "description":"¿Qué es la valeriana? ¿Qué efecto tiene la valeriana en los gatos? De qué forma se puede utilizar la valeriana? En qué se diferencian la valeriana y la hierba gatera?",
+      "content": "La valeriana tiene diferentes efectos en los gatos. Algunos se frotan la cabeza con devoción con cualquier cosa que contenga valeriana y luego se revolcan eufóricamente o se tambalean como si estuvieran borrachos. Otros recorren el paisaje residencial como si los hubieran detenido. ¡Da la impresión de que están en un 'subidón de valeriana'! Pero también hay gatos que no se sienten atraídos por el olor de la hierba para gatos durante el resto de sus vidas: especialmente a los gatos mayores y jóvenes no les impresiona la valeriana. Para gatos mayores probablemente se deba a que el sentido del olfato disminuye con la edad.",
+      "created_at": "2024-01-02",
+      "image": "/img/simba.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Michu, el dormilón",
+      "description": "El rincón favorito de Michu para descansar.",
+      "content": "Michu disfruta pasando muchas horas descansando en lugares tranquilos. Aunque parece estar siempre dormido, permanece atento a todo lo que ocurre a su alrededor.",
+      "created_at": "2024-02-02",
+      "image": "/img/michu.jpg"
+    },
+    {
+      "id": 3,
+      "title": "Curioso por naturaleza",
+      "description": "Siempre atento a todo lo que sucede.",
+      "content": "Curioso es un gato muy observador. Le encanta explorar cada rincón de la casa y descubrir cualquier objeto nuevo que aparezca.",
+      "created_at": "2024-03-03",
+      "image": "/img/curioso.jpg"
+    },
+    {
+      "id": 4,
+      "title": "Bolita, el más tranquilo",
+      "description": "Un gatito cariñoso y muy relajado.",
+      "content": "Bolita pasa gran parte del día descansando y buscando el mejor lugar para dormir. Le encanta la compañía y recibir mimos.",
+      "created_at": "2024-04-04",
+      "image": "/img/bolita.jpg"
+    }
+  ]
+}
