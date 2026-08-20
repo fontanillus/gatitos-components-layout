@@ -4,6 +4,7 @@
 import "../styles/global.css";
 import Post from "../components/Post.astro";
 import DefaultLayout from "../layouts/DefaultLayout.astro";
+import db from "../../db.json";
 
 // Esta interfaz describe la estructura que debe tener cada objeto de db.json.
 interface PostData {
@@ -15,16 +16,21 @@ interface PostData {
 	image: string;
 }
 
-// Astro permite usar await directamente en el frontmatter (top-level await).
-// La petición se realiza en el servidor, no en el navegador del usuario.
-const response = await fetch("http://localhost:3000/posts");
+// En desarrollo se consultan los datos del servidor local.
+// En produccion se usan los datos importados para que el build no dependa de json-server.
+let posts: PostData[];
 
-// Conviene comprobar la respuesta antes de intentar convertirla a JSON.
-if (!response.ok) {
-	throw new Error(`No se pudieron cargar los posts: ${response.status}`);
+if (import.meta.env.DEV) {
+	const response = await fetch("http://localhost:3000/posts");
+
+	if (!response.ok) {
+		throw new Error(`No se pudieron cargar los posts: ${response.status}`);
+	}
+
+	posts = await response.json();
+} else {
+	posts = db.posts;
 }
-
-const posts: PostData[] = await response.json();
 ---
 
 <DefaultLayout>

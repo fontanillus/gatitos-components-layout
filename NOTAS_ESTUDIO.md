@@ -83,3 +83,9 @@ Solucion minima para limpiar el warning:
 2. Poner dentro: `declare module "*.css";`
 
 Con eso TypeScript entiende imports CSS de efectos secundarios y desaparece el aviso.
+
+## 10) Datos segun el entorno
+
+- `import.meta.env.DEV` indica que Astro esta en desarrollo.
+- En desarrollo, `fetch` obtiene los posts desde `json-server`.
+- En produccion, importar `db.json` evita que el build dependa de `http://localhost:3000`.
